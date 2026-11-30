@@ -21,16 +21,16 @@ async function fixture(t, authenticated = false) {
     client: {},
   };
   const portal = createPortal(session, root);
-  const connection = {
-    admit(request) {
-      if (request.headers.authorization === "Bearer test-guest")
-        return { peer: { principal: { kind: "guest" } } };
-      if (request.headers.authorization !== "Bearer test-owner")
-        return { rejection: 401 };
-      return { peer: { principal: { kind: "owner" } } };
-    },
-  };
-  const server = createServer(portal.handler(connection));
+  const server = createServer((request, response) => {
+    const authorization = request.headers.authorization;
+    if (authorization !== "Bearer test-owner" && authorization !== "Bearer test-guest") {
+      response.writeHead(401);
+      response.end();
+      return;
+    }
+    const kind = authorization === "Bearer test-owner" ? "owner" : "guest";
+    void portal.handler(request, response, { principal: { kind } });
+  });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   t.after(async () => {
     await portal.dispose();

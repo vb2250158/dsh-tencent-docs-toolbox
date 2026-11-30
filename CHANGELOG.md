@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6 — 2026-12-01
+
+- Use the current DSH Web Host's authenticated owner identity for toolbox requests.
+- 使用当前 DSH Web Host 已验证的所有者身份处理工具箱请求，修复面板状态接口返回 400。
+
 ## 0.1.5 — 2026-12-01
 
 - Open sign-in from the toolbox or its settings. Enabling the bundle leaves other DSH pages alone.
