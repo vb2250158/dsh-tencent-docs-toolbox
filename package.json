@@ -1,8 +1,8 @@
 {
   "name": "dsh-tencent-docs-toolbox",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "type": "module",
-  "description": "Tencent Docs toolbox for DSH with automatic sign-in, persistent sessions and live account limits.",
+  "description": "Tencent Docs toolbox for DSH with persistent sign-in sessions and live account limits.",
   "license": "MIT",
   "repository": {
     "type": "git",

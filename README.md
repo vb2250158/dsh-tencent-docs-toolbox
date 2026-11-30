@@ -25,9 +25,9 @@ dsh plugin --profile <profile> add "github:vb2250158/dsh-tencent-docs-toolbox#<c
 
 ## 首次登录
 
-插件先检查已保存的会话。需要登录时自动打开 Chrome，使用自己的 QQ 或微信完成腾讯文档登录。验证账号额度后，插件自动保存会话、关闭登录窗口，并继续等待中的工具调用。
+打开工具箱或插件设置时，插件会检查已保存的会话。需要登录时，选择“打开登录页面”，再用自己的 QQ 或微信完成腾讯文档登录。验证账号额度后，插件保存会话并关闭 Chrome 登录窗口。发起需要账号的工具调用也可进入原有登录流程。
 
-默认以只读方式复用独立工具箱保存的登录。独立工具箱目录由 `TDOCS_PROXY_STATE_DIR` 指定，Windows 默认位于 `%LOCALAPPDATA%/tencent-docs-web-proxy`。新登录使用插件运行目录中的独立 Chrome 配置，Windows 会话通过当前用户的 DPAPI 加密保存。后续启动自动检查并复用已保存的会话。
+默认以只读方式复用独立工具箱保存的登录。独立工具箱目录由 `TDOCS_PROXY_STATE_DIR` 指定，Windows 默认位于 `%LOCALAPPDATA%/tencent-docs-web-proxy`。新登录使用插件运行目录中的独立 Chrome 配置，Windows 会话通过当前用户的 DPAPI 加密保存。下次打开工具箱时会检查并复用已保存的会话。
 
 关闭 Chrome 登录窗口会结束本轮登录等待。需要继续时，在登录面板选择“打开登录页面”。暂时无法联网时，面板提供重试入口并保留已保存的登录。
 
@@ -60,7 +60,7 @@ dsh plugin --profile <profile> add "github:vb2250158/dsh-tencent-docs-toolbox#<c
 
 并发调用共用一个登录窗口，取消单个工具等待只结束该调用的等待。登录续期复用当前工具服务和任务记录。卸载插件会撤销工具、页面及路由注册，关闭私有后端和登录窗口，并等待已接收任务收尾。历史文件、会话及任务记录保存在私有运行目录，由该目录统一管理。
 
-维护者可设置 `DSH_TEST_WORKSPACE` 为受测 DSH 源码目录后运行 `npm test`。界面回归使用该宿主的 React 和 selector Hook 协议，覆盖登录弹窗、工具面板与设置页。
+维护者可设置 `DSH_TEST_WORKSPACE` 为受测 DSH 源码目录后运行 `npm test`。界面回归使用该宿主的 React 和 selector Hook 协议，覆盖打开工具面板、设置页以及主动触发登录。
 
 ## 许可证
 

@@ -25,9 +25,9 @@ Apply or restart as directed by the DSH installation result, then open “Tencen
 
 ## First sign-in
 
-The plugin checks saved credentials first. When sign-in is required, it opens Chrome automatically. Sign in to your own Tencent Docs account with QQ or WeChat. After validating account quota, the plugin saves the session, closes the sign-in window, and resumes waiting tool calls.
+Opening the toolbox or its settings checks the saved session. If you need to sign in, select “Open sign-in page” and use your own Tencent Docs account with QQ or WeChat. The plugin verifies account quota, saves the session, and closes Chrome. A tool call that needs an account can also start the sign-in flow.
 
-By default, the plugin reuses an existing standalone toolbox session with read-only access. `TDOCS_PROXY_STATE_DIR` selects the standalone directory, which defaults to `%LOCALAPPDATA%/tencent-docs-web-proxy` on Windows. A new sign-in uses a dedicated Chrome profile in the plugin runtime directory. On Windows, session cookies are encrypted with the current user's DPAPI. Later starts check and reuse the saved session automatically.
+By default, the plugin reuses an existing standalone toolbox session with read-only access. `TDOCS_PROXY_STATE_DIR` selects the standalone directory, which defaults to `%LOCALAPPDATA%/tencent-docs-web-proxy` on Windows. A new sign-in uses a dedicated Chrome profile in the plugin runtime directory. On Windows, session cookies are encrypted with the current user's DPAPI. Reopening the toolbox checks and reuses the saved session.
 
 Closing the Chrome sign-in window ends the current login wait. Select “Open sign-in page” in the login panel to continue. When the connection is unavailable, the panel offers a retry action and retains the saved sign-in.
 

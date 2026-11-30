@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 — 2026-12-01
+
+- Open sign-in from the toolbox or its settings. Enabling the bundle leaves other DSH pages alone.
+- 在工具箱或插件设置中主动打开登录页，启用工具箱时不再弹出登录窗。
+
 ## 0.1.4 — 2026-11-12
 
 - Fix blank toolbox, sign-in and settings panels by passing the selector required by DSH state hooks.
